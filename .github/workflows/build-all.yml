@@ -1,0 +1,79 @@
+name: Build PC Windows (.exe) & Android (.apk)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    name: Build Windows PC (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Setup.exe & Portable.exe
+        run: npm run build:win
+
+      - name: Upload Windows EXE Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuanLyQuanSo_PC_Windows_EXE
+          path: |
+            dist-win/QuanLyQuanSo_C6_D2_L16_Setup.exe
+            dist-win/QuanLyQuanSo_C6_D2_L16_Portable.exe
+          retention-days: 30
+
+  build-android-apk:
+    name: Build Android (.apk)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Capacitor 6 for Android
+        run: npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+
+      - name: Initialize & Sync Android Project
+        run: |
+          npx cap add android
+          node scripts/prepare-android.js
+          npx cap sync android
+
+      - name: Compile Android APK (Debug Signed)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Prepare APK Output
+        run: |
+          mkdir -p dist-android
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist-android/QuanLyQuanSo_C6_D2_L16_Android.apk
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuanLyQuanSo_Android_APK
+          path: dist-android/QuanLyQuanSo_C6_D2_L16_Android.apk
+          retention-days: 30
