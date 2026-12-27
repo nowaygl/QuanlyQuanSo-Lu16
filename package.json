@@ -1,6 +1,6 @@
 {
   "name": "quan-ly-quan-so-c6-d2-l16",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "description": "He thong Quan ly Quan so Don vi - Dai doi 6 - Tieu doan 2 - Lu doan 16 (Tac gia: Nguyen Van Giap)",
   "author": "Nguyen Van Giap",
   "main": "electron/main.js",
@@ -15,6 +15,7 @@
   "build": {
     "appId": "vn.qdnd.qlqs.c6d2l16",
     "productName": "QuanLyQuanSo_C6_D2_L16",
+    "publish": null,
     "directories": {
       "output": "dist-win",
       "buildResources": "build"
