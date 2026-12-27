@@ -1,0 +1,9 @@
+{
+  "appId": "vn.qdnd.qlqs.c6d2l16",
+  "appName": "Quản lý Quân số",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}

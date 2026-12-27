@@ -1,0 +1,58 @@
+{
+  "name": "quan-ly-quan-so-c6-d2-l16",
+  "version": "1.0.0",
+  "description": "He thong Quan ly Quan so Don vi - Dai doi 6 - Tieu doan 2 - Lu doan 16 (Tac gia: Nguyen Van Giap)",
+  "author": "Nguyen Van Giap",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "vn.qdnd.qlqs.c6d2l16",
+    "productName": "QuanLyQuanSo_C6_D2_L16",
+    "directories": {
+      "output": "dist-win",
+      "buildResources": "build"
+    },
+    "files": [
+      "www/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Quan ly Quan so C6-D2-L16",
+      "artifactName": "QuanLyQuanSo_C6_D2_L16_Setup.exe"
+    },
+    "portable": {
+      "artifactName": "QuanLyQuanSo_C6_D2_L16_Portable.exe"
+    }
+  }
+}
